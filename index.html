@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- EDIT: the title and description are what Google shows -->
-<title>First Last | Mathematician</title>
-<meta name="description" content="Academic website of First Last: research, publications, lecture notes, teaching and contact.">
+<title>Leena Mondal | Mathematics, SRM University-AP</title>
+<meta name="description" content="Leena Mondal, PhD student in mathematics at SRM University-AP, India. Research in arithmetic geometry, elliptic curves, Selmer groups and Diophantine equations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&family=Space+Mono&display=swap">
@@ -46,6 +46,8 @@
   h1 { font-size: clamp(3.4rem, 6.5vw, 6rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.02em; margin: 1.5rem 0; }
   h1 span { display: block; }
   h1 .last { font-style: italic; color: var(--blue); padding-bottom: 0.12em; }
+  .name { display: flex; align-items: center; gap: clamp(1.6rem, 4.6vw, 4.5rem); }
+  .photo { width: clamp(8rem, 16vw, 17rem); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; flex: 0 1 auto; min-width: 0; margin: 1.5rem 0; }
   .role { font: 0.95rem/1.5 var(--sans); color: var(--muted); margin-bottom: 1.75rem; }
   .bio { max-width: 31em; }
   .buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
@@ -97,7 +99,7 @@
     @keyframes wipe { from { clip-path: inset(-10% 100% -20% -5%); } to { clip-path: inset(-10% -5% -20% -5%); } }
     h1 span { animation: wipe 1s cubic-bezier(.2,.7,.2,1) both; }
     h1 .last { animation-delay: .25s; }
-    .left > :not(h1) { animation: rise .7s .55s ease-out both; }
+    .left > :not(.name), .photo { animation: rise .7s .55s ease-out both; }
     .left > .buttons { animation-delay: .75s; }
     .honours li { animation: rise .6s .7s ease-out both; }
     .honours li:nth-child(2) { animation-delay: .82s; }
@@ -118,12 +120,11 @@
 <body>
 
 <nav aria-label="Main">
-  <a class="home" href="#about">First Last</a>
+  <a class="home" href="#about">Leena Mondal</a>
   <div>
     <a href="#research">Research</a>
     <a href="#publications">Publications</a>
-    <a href="#notes">Lecture notes</a>
-    <a href="#teaching">Teaching</a>
+    <a href="#conferences">Conferences</a>
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </div>
@@ -133,15 +134,19 @@
   <!-- OPENING SCREEN -->
   <header class="hero" id="about">
     <div class="left">
-      <p class="place">[Department, University]</p>
-      <h1><span>First</span> <span class="last">Last</span></h1>
-      <p class="role">[Your position, for example PhD student in mathematics]</p>
-      <p class="bio">I study [your research area]. My research asks [your main question, in plain words], using [your methods]. I am currently working on [your current project].</p>
-      <!-- For the CV, upload a file named cv.pdf next to this one -->
+      <p class="place">Department of Mathematics, SRM University-AP</p>
+      <div class="name">
+        <h1><span>Leena</span> <span class="last">Mondal</span></h1>
+        <!-- PHOTO: upload profile.jpg next to this file. If it is missing, nothing shows here -->
+        <img class="photo" src="profile.jpg" alt="Portrait of Leena Mondal" onerror="this.remove()">
+      </div>
+      <p class="role">PhD student in mathematics</p>
+      <p class="bio">I work in arithmetic geometry. My research interests include elliptic curves, Selmer groups, and Diophantine equations. My PhD supervisor is Dr. Kalyan Banerjee.</p>
+      <!-- To add a CV button, upload cv.pdf next to this file and add this line below:
+           <a href="cv.pdf">CV</a> -->
       <div class="buttons">
         <a class="main" href="#publications">Publications</a>
-        <a href="#notes">Lecture notes</a>
-        <a href="cv.pdf">CV</a>
+        <a href="#conferences">Conferences</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -155,11 +160,11 @@
           <button type="button">Pause animation</button>
         </figcaption>
       </figure>
-      <!-- HONOURS: awards, fellowships, memberships. Copy or delete <li> lines -->
+      <!-- HIGHLIGHTS: news, awards, talks. Copy or delete <li> lines -->
       <ul class="honours">
-        <li><b>[Year]</b> [Fellowship or scholarship]</li>
-        <li><b>[Year]</b> [Award or prize]</li>
-        <li><b>[Year]</b> [Grant or membership]</li>
+        <li><b>2026</b> Presented a poster at ANTS XVII, Groningen, Netherlands</li>
+        <li><b>2025</b> Paper published in Monatshefte für Mathematik</li>
+        <li><b>2024</b> Started a PhD at SRM University-AP</li>
       </ul>
     </div>
   </header>
@@ -169,53 +174,76 @@
     <h2>Research</h2>
     <ul class="list">
       <li>
-        <h3>[Project or topic title]</h3>
-        <p>[Two or three sentences: the problem, what you are doing about it, and why it matters.]</p>
+        <h3>Arithmetic geometry</h3>
+        <p>Using geometry to study questions about numbers.</p>
       </li>
       <li>
-        <h3>[Second project or topic title]</h3>
-        <p>[Two or three sentences about this project.]</p>
+        <h3>Elliptic curves</h3>
+        <p>Cubic curves whose points can be added together, as in the drawing at the top of this page.</p>
+      </li>
+      <li>
+        <h3>Selmer groups</h3>
+        <p>Groups that help bound the rank of an elliptic curve.</p>
+      </li>
+      <li>
+        <h3>Diophantine equations</h3>
+        <p>Polynomial equations whose solutions are sought in integers or rational numbers.</p>
       </li>
     </ul>
   </section>
 
-  <!-- PUBLICATIONS: newest first. Replace each # with your real link -->
+  <!-- PUBLICATIONS: newest first. To add a link to a paper, put this under the journal line:
+       <p><a href="https://the-link-to-your-paper">Read the paper</a></p> -->
   <section id="publications">
     <h2>Publications</h2>
     <ul class="list">
       <li>
-        <h3>[Paper title]</h3>
-        <p><span class="me">First Last</span>, [Co-author]</p>
-        <p class="meta"><em>[Journal, or "Preprint"]</em>, [year]</p>
-        <p><a href="#">arXiv</a></p>
-      </li>
-      <li>
-        <h3>[Paper title]</h3>
-        <p>[Co-author], <span class="me">First Last</span></p>
-        <p class="meta"><em>[Journal, or "Preprint"]</em>, [year]</p>
-        <p><a href="#">arXiv</a></p>
+        <h3>On Certain Pentagonal Numbers</h3>
+        <p>Amrutha C and<span class="me">Leena Mondal</span></p>
+        <p class="meta"><em>Monatshefte für Mathematik</em> 207(4), 521–533, 2025</p>
       </li>
     </ul>
   </section>
 
-  <!-- LECTURE NOTES: upload each PDF and put its file name in place of # -->
-  <section id="notes">
-    <h2>Lecture notes</h2>
-    <ul class="list">
-      <li>
-        <h3><a href="#">[Title of notes] (PDF)</a></h3>
-        <p>[One sentence on what the notes cover and who they are for.]</p>
-      </li>
-    </ul>
-  </section>
-
-  <!-- TEACHING -->
-  <section id="teaching">
-    <h2>Teaching</h2>
+  <!-- CONFERENCES: newest first -->
+  <section id="conferences">
+    <h2>Conferences</h2>
     <ul class="list dated">
       <li>
-        <span class="meta">[Term, year]</span>
-        <div><h3>[Course name]</h3><p>[Your role], [University]</p></div>
+        <span class="meta">Sep–Oct 2026</span>
+        <div>
+          <h3>International Conference on Diophantine Equations, Polynomials and Related Areas (ICDEPRA-2026)</h3>
+          <p class="meta">IIT Madras, India, September 28 – October 2, 2026</p>
+        </div>
+      </li>
+      <li>
+        <span class="meta">July 2026</span>
+        <div>
+          <h3>Seventeenth Algorithmic Number Theory Symposium (ANTS XVII)</h3>
+          <p>Presented a poster, “On Certain Pentagonal Numbers”</p>
+          <p class="meta">Bernoulli Institute, Rijksuniversiteit Groningen, Netherlands, July 6–10, 2026</p>
+        </div>
+      </li>
+      <li>
+        <span class="meta">2025</span>
+        <div>
+          <h3>International Conference on Class Groups of Number Fields and Related Topics (ICCGNFRT-2025)</h3>
+          <p class="meta">SRM University-AP, India</p>
+        </div>
+      </li>
+      <li>
+        <span class="meta">2024</span>
+        <div>
+          <h3>International Conference on Number Theory and Related Topics (ICNTRT-2024)</h3>
+          <p class="meta">IIT Madras and IMSc Chennai, India</p>
+        </div>
+      </li>
+      <li>
+        <span class="meta">2024</span>
+        <div>
+          <h3>International Conference on Class Groups of Number Fields and Related Topics (ICCGNFRT-2024)</h3>
+          <p class="meta">IISER Berhampur, India</p>
+        </div>
       </li>
     </ul>
   </section>
@@ -225,12 +253,27 @@
     <h2>Education</h2>
     <ul class="list dated">
       <li>
-        <span class="meta">[Start–end]</span>
-        <div><h3>[Degree and subject]</h3><p>[University]</p></div>
+        <span class="meta">2024–present</span>
+        <div>
+          <h3>PhD in Mathematics</h3>
+          <p>SRM University-AP, Andhra Pradesh, India</p>
+          <p class="meta">Supervisor: Dr. Kalyan Banerjee</p>
+        </div>
       </li>
       <li>
-        <span class="meta">[Start–end]</span>
-        <div><h3>[Degree and subject]</h3><p>[University]</p></div>
+        <span class="meta">2020–2022</span>
+        <div>
+          <h3>MSc in Pure Mathematics</h3>
+          <p>University of Kalyani, West Bengal, India</p>
+          <p class="meta">Project: <em>q-Rung Orthopair Fuzzy Dombi-Choquet Integral Based Aggregation Operator with Application in Multi-Attribute Decision Making</em>, supervised by Prof. Animesh Biswas</p>
+        </div>
+      </li>
+      <li>
+        <span class="meta">2017–2020</span>
+        <div>
+          <h3>BSc in Mathematics</h3>
+          <p>Scottish Church College, University of Calcutta, Kolkata, India</p>
+        </div>
       </li>
     </ul>
   </section>
@@ -239,14 +282,14 @@
   <section id="contact">
     <h2>Contact</h2>
     <div>
-      <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
-      <p>Office: [Building and room, Department, University]</p>
-      <p><a href="#">Google Scholar</a> &nbsp; <a href="#">arXiv</a> &nbsp; <a href="#">ORCID</a></p>
+      <p>Email: <a href="mailto:leena_mondal@srmap.edu.in">leena_mondal@srmap.edu.in</a></p>
+      <p>ORCID: <a href="https://orcid.org/0009-0009-5393-5321">0009-0009-5393-5321</a></p>
+      <p>Department of Mathematics, SRM University-AP, Andhra Pradesh, India</p>
     </div>
   </section>
 </main>
 
-<footer>© First Last</footer>
+<footer>© Leena Mondal</footer>
 
 <!-- ANIMATION CODE: you don't need to edit anything below -->
 <script>
