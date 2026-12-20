@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: the title and description are what Google shows -->
+<title>First Last | Mathematician</title>
+<meta name="description" content="Academic website of First Last: research, publications, lecture notes, teaching and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&family=Space+Mono&display=swap">
+<style>
+  /* EDIT: change --blue to change the main colour */
+  :root {
+    --paper: #f7f4ed;
+    --ink: #1b1a17;
+    --muted: #68645c;
+    --line: #cbc6ba;
+    --blue: #27477f;
+    --mark: #dbe2ee;
+    --serif: "EB Garamond", Garamond, Cambria, Georgia, serif;
+    --sans: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "Space Mono", Consolas, "Courier New", monospace;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.2rem/1.6 var(--serif); }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  a { color: var(--blue); text-underline-offset: 0.2em; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  /* Menu */
+  nav { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; padding: 0.55rem 2rem; }
+  nav a { color: var(--muted); text-decoration: none; font: 0.8rem/1.4 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; padding: 0.4rem 0; }
+  nav a:hover, nav a[aria-current] { color: var(--blue); text-decoration: underline; }
+  nav .home { font-family: var(--mono); color: var(--ink); letter-spacing: 0.12em; }
+  nav div { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+
+  /* Opening screen */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - 3rem); border-bottom: 1px solid var(--line); }
+  .left { display: flex; flex-direction: column; justify-content: center; padding: 3rem 2rem 3rem clamp(2rem, 4.5vw, 5rem); }
+  .right { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; border-left: 1px solid var(--line); padding: 2rem clamp(1.5rem, 4vw, 4.5rem) 3rem; min-width: 0; }
+  .place { font: 0.8rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(3.4rem, 6.5vw, 6rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.02em; margin: 1.5rem 0; }
+  h1 span { display: block; }
+  h1 .last { font-style: italic; color: var(--blue); padding-bottom: 0.12em; }
+  .role { font: 0.95rem/1.5 var(--sans); color: var(--muted); margin-bottom: 1.75rem; }
+  .bio { max-width: 31em; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .buttons a { font: 500 0.82rem/1.2 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--ink); border: 1px solid var(--line); padding: 0.8rem 1.1rem; transition: background .2s, color .2s, border-color .2s; }
+  .buttons a:hover, .buttons .main { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .buttons .main:hover { background: var(--ink); border-color: var(--ink); }
+
+  /* Curve drawing */
+  figure { margin: 0; flex: 1; display: flex; flex-direction: column; min-height: 18rem; }
+  .js canvas { flex: 1; width: 100%; min-height: 0; height: 15rem; display: block; touch-action: pan-y; }
+  html:not(.js) figure { display: none; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; color: var(--muted); font-size: 1.1rem; }
+  figcaption output { font-style: italic; font-variant-numeric: tabular-nums; }
+  figcaption button { font: 0.8rem var(--sans); color: var(--muted); background: none; border: 1px solid var(--line); padding: 0.4rem 0.7rem; cursor: pointer; }
+  figcaption button:hover { color: var(--blue); border-color: var(--blue); }
+
+  .honours { border-top: 1px solid var(--line); }
+  .honours li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; border-bottom: 1px solid var(--line); padding: 0.7rem 0; font: 0.95rem/1.45 var(--sans); color: var(--muted); }
+  .honours b { font: 0.8rem/1.4 var(--mono); color: var(--blue); }
+
+  /* Sections */
+  section { position: relative; display: grid; grid-template-columns: minmax(12rem, 1fr) 2.6fr; gap: 1.5rem 3rem; max-width: 80rem; margin: 0 auto; padding: 4.5rem clamp(2rem, 4.5vw, 5rem); }
+  section + section::before { content: ""; position: absolute; top: 0; left: clamp(2rem, 4.5vw, 5rem); right: clamp(2rem, 4.5vw, 5rem); height: 1px; background: var(--line); transform-origin: left; }
+  h2 { font-size: 2.3rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; }
+  h3 { font-size: 1.35rem; font-weight: 500; line-height: 1.35; }
+  .list { display: grid; gap: 2rem; }
+  .list p { max-width: 62ch; }
+  .meta { color: var(--muted); }
+  .me { background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 60% / 100% 80%; padding: 0 0.15em; }
+  .dated li { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1.5rem; align-items: baseline; }
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 2rem; color: var(--muted); font-size: 1.05rem; }
+
+  @media (max-width: 56rem) {
+    html { scroll-padding-top: 1rem; }
+    nav { position: static; padding: 0.6rem 1.25rem; }
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .left { padding: 2.75rem 1.25rem; }
+    .right { border-left: 0; border-top: 1px solid var(--line); padding: 1.5rem 1.25rem 2.5rem; }
+    section { grid-template-columns: 1fr; padding: 3rem 1.25rem; }
+    section + section::before { left: 1.25rem; right: 1.25rem; }
+  }
+  @media (max-width: 34rem) {
+    .honours li, .dated li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+
+  /* Animation */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+    @keyframes wipe { from { clip-path: inset(-10% 100% -20% -5%); } to { clip-path: inset(-10% -5% -20% -5%); } }
+    h1 span { animation: wipe 1s cubic-bezier(.2,.7,.2,1) both; }
+    h1 .last { animation-delay: .25s; }
+    .left > :not(h1) { animation: rise .7s .55s ease-out both; }
+    .left > .buttons { animation-delay: .75s; }
+    .honours li { animation: rise .6s .7s ease-out both; }
+    .honours li:nth-child(2) { animation-delay: .82s; }
+    .honours li:nth-child(3) { animation-delay: .94s; }
+    .honours li:nth-child(4) { animation-delay: 1.06s; }
+    .js section::before { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+    .js section.seen::before { transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease-out, transform .6s ease-out; }
+    .js .reveal.seen { opacity: 1; transform: none; }
+    .js .me { background-size: 0 80%; transition: background-size .8s .5s ease-out; }
+    .js .seen .me { background-size: 100% 80%; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { nav, figure { display: none; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="home" href="#about">First Last</a>
+  <div>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#notes">Lecture notes</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+  <!-- OPENING SCREEN -->
+  <header class="hero" id="about">
+    <div class="left">
+      <p class="place">[Department, University]</p>
+      <h1><span>First</span> <span class="last">Last</span></h1>
+      <p class="role">[Your position, for example PhD student in mathematics]</p>
+      <p class="bio">I study [your research area]. My research asks [your main question, in plain words], using [your methods]. I am currently working on [your current project].</p>
+      <!-- For the CV, upload a file named cv.pdf next to this one -->
+      <div class="buttons">
+        <a class="main" href="#publications">Publications</a>
+        <a href="#notes">Lecture notes</a>
+        <a href="cv.pdf">CV</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="right">
+      <!-- CURVE DRAWING: delete from <figure> to </figure> if you don't want it -->
+      <figure>
+        <canvas role="img" aria-label="An elliptic curve with points P and Q, and their sum P + Q found by drawing a line through them"></canvas>
+        <figcaption>
+          <output aria-live="off">y² = x³ − 2x + 1.50</output>
+          <button type="button">Pause animation</button>
+        </figcaption>
+      </figure>
+      <!-- HONOURS: awards, fellowships, memberships. Copy or delete <li> lines -->
+      <ul class="honours">
+        <li><b>[Year]</b> [Fellowship or scholarship]</li>
+        <li><b>[Year]</b> [Award or prize]</li>
+        <li><b>[Year]</b> [Grant or membership]</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- RESEARCH: copy one <li>...</li> block to add another item -->
+  <section id="research">
+    <h2>Research</h2>
+    <ul class="list">
+      <li>
+        <h3>[Project or topic title]</h3>
+        <p>[Two or three sentences: the problem, what you are doing about it, and why it matters.]</p>
+      </li>
+      <li>
+        <h3>[Second project or topic title]</h3>
+        <p>[Two or three sentences about this project.]</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- PUBLICATIONS: newest first. Replace each # with your real link -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <ul class="list">
+      <li>
+        <h3>[Paper title]</h3>
+        <p><span class="me">First Last</span>, [Co-author]</p>
+        <p class="meta"><em>[Journal, or "Preprint"]</em>, [year]</p>
+        <p><a href="#">arXiv</a></p>
+      </li>
+      <li>
+        <h3>[Paper title]</h3>
+        <p>[Co-author], <span class="me">First Last</span></p>
+        <p class="meta"><em>[Journal, or "Preprint"]</em>, [year]</p>
+        <p><a href="#">arXiv</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- LECTURE NOTES: upload each PDF and put its file name in place of # -->
+  <section id="notes">
+    <h2>Lecture notes</h2>
+    <ul class="list">
+      <li>
+        <h3><a href="#">[Title of notes] (PDF)</a></h3>
+        <p>[One sentence on what the notes cover and who they are for.]</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- TEACHING -->
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <ul class="list dated">
+      <li>
+        <span class="meta">[Term, year]</span>
+        <div><h3>[Course name]</h3><p>[Your role], [University]</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="list dated">
+      <li>
+        <span class="meta">[Start–end]</span>
+        <div><h3>[Degree and subject]</h3><p>[University]</p></div>
+      </li>
+      <li>
+        <span class="meta">[Start–end]</span>
+        <div><h3>[Degree and subject]</h3><p>[University]</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONTACT: this page is public, so list only what you are happy to share -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div>
+      <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+      <p>Office: [Building and room, Department, University]</p>
+      <p><a href="#">Google Scholar</a> &nbsp; <a href="#">arXiv</a> &nbsp; <a href="#">ORCID</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>© First Last</footer>
+
+<!-- ANIMATION CODE: you don't need to edit anything below -->
+<script>
+(function () {
+  // Sections appear as you scroll to them
+  document.querySelectorAll('section > h2, section li, section > div').forEach(function (el) { el.classList.add('reveal'); });
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section, .reveal').forEach(function (el) { seen.observe(el); });
+
+  // Underline the current section in the menu
+  var links = Array.from(document.querySelectorAll('nav div a'));
+  function onScroll() {
+    var current = null, max = document.documentElement.scrollHeight - innerHeight;
+    links.forEach(function (a) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (target && target.getBoundingClientRect().top < innerHeight * 0.35) current = a;
+    });
+    if (max > 0 && scrollY >= max - 2) current = links[links.length - 1];
+    links.forEach(function (a) {
+      if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // Elliptic curve y^2 = x^3 - 2x + b, with the chord construction of P + Q
+  var canvas = document.querySelector('figure canvas');
+  if (!canvas) return;
+  var button = document.querySelector('figure button'), label = document.querySelector('figure output');
+  var ctx = canvas.getContext('2d'), css = getComputedStyle(document.documentElement);
+  var blue = css.getPropertyValue('--blue').trim(), ink = css.getPropertyValue('--ink').trim(), line = css.getPropertyValue('--line').trim();
+  var w = 0, h = 0, time = 0, last = 0, frame = 0, visible = false, b = 1.5, pointer = null;
+  var paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function draw() {
+    if (!w || !h) return;
+    var scale = Math.min(w / 6.2, h / 6.4), ox = w / 2 - 0.4 * scale, oy = h / 2;
+    function X(x) { return ox + x * scale; }
+    function Y(y) { return oy - y * scale; }
+    function f(x) { return x * x * x - 2 * x + b; }
+    function stroke(color, width, dash) { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []); ctx.stroke(); }
+
+    // The curve's leftmost point
+    var lo = -3, hi = -1;
+    for (var i = 0; i < 40; i++) { var mid = (lo + hi) / 2; if (f(mid) < 0) lo = mid; else hi = mid; }
+    function point(u) { var x = hi + u * u; return { x: x, y: (u < 0 ? -1 : 1) * Math.sqrt(Math.max(0, f(x))) }; }
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, h);
+    stroke(line, 1);
+
+    ctx.beginPath();
+    for (var u = -2.4; u <= 2.4; u += 0.02) { var c = point(u); ctx.lineTo(X(c.x), Y(c.y)); }
+    stroke(blue, 2.2);
+
+    var P = point(-0.85 + 0.1 * Math.sin(time * 0.6)), Q = point(1.775 + 0.075 * Math.sin(time * 0.43));
+    var m = (Q.y - P.y) / (Q.x - P.x), rx = m * m - P.x - Q.x, ry = P.y + m * (rx - P.x);
+    ctx.beginPath(); ctx.moveTo(X(-4), Y(P.y + m * (-4 - P.x))); ctx.lineTo(X(5), Y(P.y + m * (5 - P.x)));
+    stroke(ink, 1);
+    ctx.beginPath(); ctx.moveTo(X(rx), Y(ry)); ctx.lineTo(X(rx), Y(-ry));
+    stroke(ink, 1, [4, 4]);
+    ctx.setLineDash([]);
+
+    ctx.font = 'italic 19px "EB Garamond", Garamond, Cambria, Georgia, serif';
+    function dot(x, y, text, dx, dy, color) {
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(X(x), Y(y), 4.5, 0, 7); ctx.fill();
+      if (text) ctx.fillText(text, X(x) + dx, Y(y) + dy);
+    }
+    dot(P.x, P.y, 'P', -8, 24, ink);
+    dot(Q.x, Q.y, 'Q', -20, -10, ink);
+    dot(rx, ry, '', 0, 0, ink);
+    dot(rx, -ry, 'P + Q', 12, 2, blue);
+    label.textContent = 'y² = x³ − 2x + ' + b.toFixed(2);
+  }
+  function tick(now) {
+    time += Math.min(0.05, (now - last) / 1000); last = now;
+    var goal = pointer === null ? 1.5 + 0.3 * Math.sin(time * 0.5) : 1.2 + 0.6 * pointer;
+    b += (goal - b) * 0.06;
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    button.textContent = paused ? 'Play animation' : 'Pause animation';
+    if (visible && !paused) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }
+  function resize() {
+    var ratio = Math.min(2, devicePixelRatio || 1);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * ratio; canvas.height = h * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    draw();
+  }
+  canvas.addEventListener('pointermove', function (e) {
+    var r = canvas.getBoundingClientRect();
+    pointer = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  });
+  ['pointerleave', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { pointer = null; }); });
+  button.addEventListener('click', function () { paused = !paused; update(); });
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; update(); }).observe(canvas);
+  if (document.fonts) document.fonts.ready.then(draw);
+  resize();
+  update();
+})();
+</script>
+</body>
+</html>
